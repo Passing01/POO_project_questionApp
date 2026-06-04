@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.univ.questionnaire.controllers.DashboardController" prefHeight="600.0" prefWidth="900.0">
+    <top>
+        <MenuBar>
+            <Menu text="Fichier">
+                <MenuItem text="Nouveau Questionnaire" onAction="#handleNouveauQuestionnaire"/>
+                <SeparatorMenuItem />
+                <MenuItem text="Quitter" onAction="#handleQuitter"/>
+            </Menu>
+            <Menu text="Gestion">
+                <MenuItem text="Gérer les participants" onAction="#handleParticipants"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+            <Label text="Tableau de Bord - Mes Questionnaires" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+            <Label text="Sélectionnez un questionnaire dans la liste, puis choisissez une action." style="-fx-font-size: 13px; -fx-text-fill: #666;" />
+            <ListView fx:id="questionnaireListView" VBox.vgrow="ALWAYS" />
+        </VBox>
+    </center>
+    <bottom>
+        <VBox spacing="8" style="-fx-padding: 10;">
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="+ Nouveau" onAction="#handleNouveauQuestionnaire" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;" />
+                <Button text="Modifier" onAction="#handleModifier" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
+                <Button text="Prévisualiser" onAction="#handlePrevisualiser" style="-fx-background-color: #607D8B; -fx-text-fill: white;" />
+                <Button text="Répondre" onAction="#handleRepondre" style="-fx-background-color: #FF9800; -fx-text-fill: white;" />
+                <Button text="Résultats" onAction="#handleResultats" style="-fx-background-color: #9C27B0; -fx-text-fill: white;" />
+                <Button text="Supprimer" onAction="#handleSupprimer" style="-fx-background-color: #F44336; -fx-text-fill: white;" />
+            </HBox>
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Gérer les participants" onAction="#handleParticipants" style="-fx-background-color: #795548; -fx-text-fill: white;" />
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

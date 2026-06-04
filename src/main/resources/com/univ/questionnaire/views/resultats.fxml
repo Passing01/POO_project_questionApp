@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.univ.questionnaire.controllers.ResultatsController" spacing="10">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label fx:id="titreLabel" text="Résultats du questionnaire" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    <Label fx:id="statsLabel" style="-fx-font-size: 13px; -fx-text-fill: #666;" />
+
+    <Separator />
+
+    <TabPane VBox.vgrow="ALWAYS">
+        <Tab text="Tableau des réponses" closable="false">
+            <TableView fx:id="reponsesTable">
+                <columns>
+                    <TableColumn fx:id="colParticipant" text="Participant" prefWidth="150" />
+                    <TableColumn fx:id="colQuestion" text="Question" prefWidth="250" />
+                    <TableColumn fx:id="colReponse" text="Réponse" prefWidth="200" />
+                </columns>
+            </TableView>
+        </Tab>
+
+        <Tab text="Statistiques par question" closable="false">
+            <ScrollPane fitToWidth="true">
+                <VBox fx:id="statsContainer" spacing="10" style="-fx-padding: 15;" />
+            </ScrollPane>
+        </Tab>
+
+        <Tab text="Graphiques" closable="false">
+            <ScrollPane fitToWidth="true">
+                <VBox fx:id="chartsContainer" spacing="20" style="-fx-padding: 15;" />
+            </ScrollPane>
+        </Tab>
+    </TabPane>
+
+    <Separator />
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Exporter CSV" onAction="#handleExportCSV" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+        <Button text="Exporter PDF" onAction="#handleExportPDF" style="-fx-background-color: #F44336; -fx-text-fill: white;" />
+        <Button text="Fermer" onAction="#handleFermer" />
+    </HBox>
+</VBox>

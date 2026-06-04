@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.univ.questionnaire.controllers.ModificationController" spacing="10">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Modifier le questionnaire" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+    <Label text="Titre :" />
+    <TextField fx:id="titreField" />
+
+    <Label text="Description :" />
+    <TextArea fx:id="descriptionField" prefRowCount="3" />
+
+    <Separator />
+
+    <Label text="Questions existantes :" style="-fx-font-weight: bold;" />
+    <ListView fx:id="questionsListView" prefHeight="130" />
+
+    <HBox spacing="10">
+        <ComboBox fx:id="typeQuestionCombo" promptText="Type de question" />
+        <TextField fx:id="nouvelleQuestionField" promptText="Texte de la question" HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <Label fx:id="optionsLabel" text="Options (séparées par ;) :" visible="false" managed="false" />
+    <TextField fx:id="optionsField" promptText="Option1 ; Option2 ; Option3" visible="false" managed="false" />
+
+    <HBox spacing="10">
+        <Button text="Ajouter" onAction="#handleAjouterQuestion" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
+        <Button text="Supprimer la question sélectionnée" onAction="#handleSupprimerQuestion" style="-fx-text-fill: #F44336;" />
+    </HBox>
+
+    <Separator />
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleAnnuler" />
+        <Button text="Enregistrer les modifications" onAction="#handleEnregistrer" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;" />
+    </HBox>
+</VBox>
